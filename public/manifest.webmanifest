@@ -1,0 +1,17 @@
+{
+  "name": "Tangent Multiparking",
+  "short_name": "Tangent",
+  "description": "Custom mechanical and automated multiparking systems in Thane.",
+  "start_url": "./#home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#FCCC00",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

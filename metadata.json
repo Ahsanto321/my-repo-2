@@ -1,0 +1,6 @@
+{
+  "name": "Tangent Multiparking",
+  "description": "Custom mechanical and automated multiparking systems—StackPark, GridPark, and ParkingTower—engineered in Mumbra, Thane to save space, energy, and time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
