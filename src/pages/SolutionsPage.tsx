@@ -50,7 +50,7 @@ export function SolutionsPage({
 
           <div
             data-hero-reveal
-            className="mt-8 inline-flex flex-wrap items-center gap-1 p-1 bg-surface-subtle rounded-lg"
+            className="mt-7 grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center gap-1 p-1 bg-surface-subtle rounded-lg"
             role="tablist"
             aria-label="Filter parking systems"
           >
@@ -67,7 +67,7 @@ export function SolutionsPage({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setFilter(tab)}
-                  className={`px-4 py-2 text-sm font-semibold rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[44px] px-3 sm:px-4 py-2 text-sm font-semibold rounded-md transition-all whitespace-nowrap text-center cursor-pointer ${
                     isActive
                       ? 'bg-surface text-ink shadow-sm'
                       : 'text-ink-muted hover:text-ink'
@@ -118,18 +118,18 @@ export function SolutionsPage({
                 </ul>
               </div>
 
-              <div className="pt-5 border-t border-line flex flex-wrap items-center gap-3">
+              <div className="pt-5 border-t border-line flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onRequestQuote(system.name)}
-                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[46px] px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
                 >
                   Request Quote
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenWalkthrough(system.id)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-ink border border-line-strong bg-canvas hover:bg-surface-subtle rounded-full transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-5 py-3 text-sm font-semibold text-ink border border-line-strong bg-canvas hover:bg-surface-subtle rounded-full transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Play className="w-4 h-4 text-ink" />
                   <span>Motion Diagram</span>

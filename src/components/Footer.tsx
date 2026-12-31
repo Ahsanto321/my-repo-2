@@ -29,17 +29,17 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-8 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
             >
               Request a Quote
             </button>
             <a
               href={COMPANY.phoneHref}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-white border border-white/25 hover:border-tangent-gold hover:text-tangent-gold rounded-full transition-colors whitespace-nowrap tabular-nums"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-6 py-3 text-sm font-medium text-white border border-white/25 hover:border-tangent-gold hover:text-tangent-gold rounded-full transition-colors whitespace-nowrap tabular-nums"
             >
               <Phone className="w-4 h-4" />
               <span>{COMPANY.phoneDisplay}</span>
@@ -177,7 +177,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#8E8E88]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#8E8E88]">
           <p>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p>
           <p>Mumbra, Thane · Maharashtra, India</p>
         </div>

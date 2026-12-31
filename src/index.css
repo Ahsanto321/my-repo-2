@@ -33,11 +33,14 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-padding-top: 96px;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 84px;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     background-color: var(--color-canvas);
     color: var(--color-ink);
   }

@@ -56,7 +56,7 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
         {/* Interactive Motion Walkthrough cards */}
         <div className="mt-16 pt-14 border-t border-line">
           <div data-reveal className="max-w-2xl mb-8 space-y-2">
-            <h2 className="font-display text-4xl sm:text-5xl text-ink">
+            <h2 className="font-display text-3xl sm:text-5xl text-ink">
               Interactive motion walkthroughs
             </h2>
             <p className="text-sm sm:text-base text-ink-muted">
@@ -74,7 +74,7 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
                 className="text-left p-6 rounded-2xl bg-surface border border-line hover:border-ink/30 hover:shadow-sm transition-all flex flex-col justify-between gap-5 cursor-pointer group"
               >
                 <div>
-                  <h3 className="font-display text-3xl text-ink group-hover:text-tangent-gold-ink transition-colors">
+                  <h3 className="font-display text-2xl sm:text-3xl text-ink group-hover:text-tangent-gold-ink transition-colors">
                     {system.name}
                   </h3>
                   <p className="mt-1.5 text-sm sm:text-base text-ink-muted leading-relaxed">
@@ -95,7 +95,7 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
       <section id="faq" className="border-t border-line bg-surface py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <div data-reveal className="mb-10">
-            <h2 className="font-display text-4xl sm:text-5xl text-ink">
+            <h2 className="font-display text-3xl sm:text-5xl text-ink">
               Frequently Asked Questions
             </h2>
           </div>
@@ -111,7 +111,7 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover rounded-full transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
             >
               Talk to our team
             </button>

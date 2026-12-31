@@ -40,13 +40,22 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top))] pointer-events-none">
+      {/* Backdrop overlay when mobile menu is open */}
+      {menuOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMenuOpen(false)}
+          className="md:hidden fixed inset-0 bg-ink/30 backdrop-blur-[2px] -z-10 pointer-events-auto"
+        />
+      )}
+
       <div className="max-w-5xl mx-auto pointer-events-auto">
         <div
-          className={`flex items-center justify-between gap-4 sm:gap-8 rounded-full px-3 sm:pl-5 sm:pr-2.5 h-14 sm:h-[60px] transition-all duration-300 ${
+          className={`flex items-center justify-between gap-3 sm:gap-8 rounded-full px-3 sm:pl-5 sm:pr-2.5 h-[54px] sm:h-[60px] transition-all duration-300 ${
             scrolled
               ? 'bg-[#F7F6F2]/95 backdrop-blur-lg border border-ink/12 shadow-[0_8px_30px_rgba(24,24,24,0.08)]'
-              : 'bg-[#F7F6F2]/88 backdrop-blur-md border border-white/60 shadow-[0_6px_24px_rgba(24,24,24,0.12)]'
+              : 'bg-[#F7F6F2]/90 backdrop-blur-md border border-white/60 shadow-[0_6px_24px_rgba(24,24,24,0.12)]'
           }`}
         >
           {/* Zone 1: Real Tangent Multiparking logo */}
@@ -62,7 +71,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
             <img
               src={MEDIA.logo}
               alt={MEDIA.logoAlt}
-              className="h-7 sm:h-8 w-auto object-contain select-none"
+              className="h-7 sm:h-8 w-auto max-w-[140px] object-contain select-none"
             />
           </a>
 
@@ -112,7 +121,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink hover:bg-ink/8 transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-ink hover:bg-ink/8 transition-colors cursor-pointer"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -121,7 +130,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
 
         {/* Mobile rounded dropdown drawer */}
         {menuOpen && (
-          <div className="md:hidden mt-2 bg-[#F7F6F2]/98 backdrop-blur-xl border border-ink/10 rounded-2xl shadow-xl overflow-hidden">
+          <div className="md:hidden mt-2 bg-[#F7F6F2]/98 backdrop-blur-xl border border-ink/10 rounded-2xl shadow-xl overflow-y-auto max-h-[calc(100svh-88px)]">
             <nav aria-label="Mobile navigation" className="p-3 flex flex-col gap-1">
               <a
                 href="#home"
@@ -130,7 +139,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
                   handleNavClick('home');
                 }}
                 aria-current={activeRoute === 'home' ? 'page' : undefined}
-                className={`flex items-center h-11 px-4 rounded-xl text-sm font-medium transition-colors ${
+                className={`flex items-center min-h-[48px] px-4 rounded-xl text-base font-medium transition-colors ${
                   activeRoute === 'home'
                     ? 'bg-accent-soft text-ink font-semibold'
                     : 'text-ink-muted hover:bg-surface-subtle hover:text-ink'
@@ -149,7 +158,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
                       handleNavClick(item.id);
                     }}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`flex items-center h-11 px-4 rounded-xl text-sm font-medium transition-colors ${
+                    className={`flex items-center min-h-[48px] px-4 rounded-xl text-base font-medium transition-colors ${
                       isActive
                         ? 'bg-accent-soft text-ink font-semibold'
                         : 'text-ink-muted hover:bg-surface-subtle hover:text-ink'
@@ -165,7 +174,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick('contact');
                 }}
-                className="mt-2 flex items-center justify-center h-11 px-4 rounded-full text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover transition-colors"
+                className="mt-2 flex items-center justify-center min-h-[48px] px-4 rounded-full text-base font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover transition-colors"
               >
                 Get a Quote
               </a>

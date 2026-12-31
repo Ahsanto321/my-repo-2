@@ -44,9 +44,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div
               key={pillar.title}
               data-stagger-item
-              className="p-6 sm:p-7 rounded-2xl bg-surface border border-line space-y-2.5"
+              className="p-5 sm:p-7 rounded-2xl bg-surface border border-line space-y-2.5"
             >
-              <h2 className="font-display text-3xl text-ink">
+              <h2 className="font-display text-2xl sm:text-3xl text-ink">
                 {pillar.title}
               </h2>
               <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
@@ -59,18 +59,18 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         {/* Architectural quote + Leadership */}
         <div
           data-reveal
-          className="mt-14 rounded-2xl bg-surface border border-line p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          className="mt-12 sm:mt-14 rounded-2xl bg-surface border border-line p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center"
         >
           <div className="lg:col-span-8 space-y-4">
-            <blockquote className="text-lg sm:text-xl leading-relaxed text-ink">
+            <blockquote className="text-base sm:text-xl leading-relaxed text-ink">
               “{COMPANY.quote.text}”
             </blockquote>
             <p className="text-sm text-ink-muted">
               {COMPANY.quote.author}, {COMPANY.quote.year}
             </p>
           </div>
-          <div className="lg:col-span-4 lg:border-l lg:border-line lg:pl-8 space-y-1">
-            <div className="font-display text-3xl text-ink">
+          <div className="lg:col-span-4 border-t border-line pt-5 lg:border-t-0 lg:pt-0 lg:border-l lg:pl-8 space-y-1">
+            <div className="font-display text-2xl sm:text-3xl text-ink">
               {COMPANY.ceo.name}
             </div>
             <div className="text-sm text-ink-muted">
@@ -83,14 +83,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       {/* Office & Factory Locations */}
       <section className="border-t border-line bg-surface py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div data-reveal className="p-7 rounded-2xl bg-canvas border border-line space-y-2.5">
-            <h2 className="font-display text-3xl text-ink">Office Location</h2>
+          <div data-reveal className="p-5 sm:p-7 rounded-2xl bg-canvas border border-line space-y-2.5">
+            <h2 className="font-display text-2xl sm:text-3xl text-ink">Office Location</h2>
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               {COMPANY.officeAddress}
             </p>
           </div>
-          <div data-reveal className="p-7 rounded-2xl bg-canvas border border-line space-y-2.5">
-            <h2 className="font-display text-3xl text-ink">Manufacturing Factory</h2>
+          <div data-reveal className="p-5 sm:p-7 rounded-2xl bg-canvas border border-line space-y-2.5">
+            <h2 className="font-display text-2xl sm:text-3xl text-ink">Manufacturing Factory</h2>
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               {COMPANY.factoryAddress}
             </p>
@@ -112,11 +112,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             ))}
           </div>
 
-          <div data-reveal className="mt-12 flex justify-start">
+          <div data-reveal className="mt-10 sm:mt-12 flex justify-start">
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover rounded-full transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 py-3.5 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer"
             >
               Contact our Thane team
             </button>

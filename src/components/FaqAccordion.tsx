@@ -19,9 +19,9 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               type="button"
               onClick={() => setOpenId(isOpen ? null : item.id)}
               aria-expanded={isOpen}
-              className="w-full py-5 flex items-center justify-between gap-6 text-left group cursor-pointer"
+              className="w-full min-h-[48px] py-4 sm:py-5 flex items-center justify-between gap-4 sm:gap-6 text-left group cursor-pointer"
             >
-              <span className="font-display text-lg sm:text-xl font-semibold text-ink group-hover:text-tangent-gold-ink transition-colors">
+              <span className="font-display text-base sm:text-xl font-semibold text-ink group-hover:text-tangent-gold-ink transition-colors leading-snug">
                 {item.question}
               </span>
               <ChevronDown

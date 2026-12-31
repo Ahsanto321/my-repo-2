@@ -141,24 +141,30 @@ export function usePageAnimations(
         );
       });
 
-      // Subtle architectural image parallax
-      root.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
-        const strength = Number(el.dataset.parallax || 32);
-        gsap.fromTo(
-          el,
-          { y: -strength * 0.5 },
-          {
-            y: strength * 0.5,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el.parentElement || el,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.5,
-            },
-          }
-        );
-      });
+      // Subtle architectural image parallax on tablet/desktop only for smooth mobile touch scroll
+      const parallaxEls = root.querySelectorAll<HTMLElement>('[data-parallax]');
+      if (parallaxEls.length > 0) {
+        const mmParallax = gsap.matchMedia();
+        mmParallax.add('(min-width: 768px)', () => {
+          parallaxEls.forEach((el) => {
+            const strength = Number(el.dataset.parallax || 32);
+            gsap.fromTo(
+              el,
+              { y: -strength * 0.5 },
+              {
+                y: strength * 0.5,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: el.parentElement || el,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 0.5,
+                },
+              }
+            );
+          });
+        });
+      }
 
       // Pinned horizontal showcase on desktop only
       const pinTrack = root.querySelector<HTMLElement>('[data-horizontal-track]');

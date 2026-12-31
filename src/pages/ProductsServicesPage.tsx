@@ -70,18 +70,18 @@ export function ProductsServicesPage({
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-4 border-t border-line flex flex-wrap items-center gap-3">
+              <div className="px-6 pb-6 pt-4 border-t border-line flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => onRequestQuote(system.name)}
-                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[46px] px-5 py-2.5 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
                 >
                   Request Quote
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenWalkthrough(system.id)}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-ink border border-line-strong bg-canvas hover:bg-surface-subtle rounded-full transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-4 py-2.5 text-sm font-semibold text-ink border border-line-strong bg-canvas hover:bg-surface-subtle rounded-full transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Play className="w-3.5 h-3.5" />
                   <span>Motion Diagram</span>
@@ -119,7 +119,7 @@ export function ProductsServicesPage({
               <button
                 type="button"
                 onClick={() => onRequestQuote('Custom Site-Plan Design')}
-                className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer"
+                className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-7 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer"
               >
                 Request Custom Quote
               </button>

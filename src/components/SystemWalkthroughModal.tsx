@@ -48,18 +48,18 @@ export function SystemWalkthroughModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-ink/65 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-ink/65 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="walkthrough-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl bg-surface rounded-xl border border-line shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
+        className="relative w-full max-w-4xl bg-surface rounded-t-2xl sm:rounded-xl border border-line shadow-2xl overflow-hidden max-h-[92svh] flex flex-col pb-[env(safe-area-inset-bottom)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-line shrink-0">
+        <div className="flex items-center justify-between gap-4 px-4 sm:px-7 py-3.5 sm:py-4 border-b border-line shrink-0">
           <div>
             <h2 id="walkthrough-title" className="font-display text-2xl sm:text-3xl text-ink">
               System Walkthrough
@@ -69,15 +69,15 @@ export function SystemWalkthroughModal({
             type="button"
             onClick={onClose}
             aria-label="Close system walkthrough"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-md text-ink-muted hover:text-ink hover:bg-surface-subtle transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-md text-ink-muted hover:text-ink hover:bg-surface-subtle transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* System switcher tabs */}
-        <div className="px-5 sm:px-7 pt-4 pb-3 border-b border-line bg-canvas/60 flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-1 p-1 bg-surface-subtle rounded-lg" role="tablist" aria-label="Select parking system">
+        <div className="px-4 sm:px-7 pt-3.5 pb-3 border-b border-line bg-canvas/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shrink-0">
+          <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 bg-surface-subtle rounded-lg w-full sm:w-auto" role="tablist" aria-label="Select parking system">
             {PARKING_SYSTEMS.map((item) => {
               const selected = item.id === activeId;
               return (
@@ -90,7 +90,7 @@ export function SystemWalkthroughModal({
                     setActiveId(item.id);
                     setStepIndex(0);
                   }}
-                  className={`px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[40px] px-2 sm:px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-all whitespace-nowrap text-center cursor-pointer ${
                     selected
                       ? 'bg-surface text-ink shadow-sm'
                       : 'text-ink-muted hover:text-ink'
@@ -105,7 +105,7 @@ export function SystemWalkthroughModal({
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-ink border border-line bg-surface rounded-md hover:bg-surface-subtle transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-ink border border-line bg-surface rounded-md hover:bg-surface-subtle transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             <span>{isPlaying ? 'Pause Motion' : 'Play Motion'}</span>
@@ -113,7 +113,7 @@ export function SystemWalkthroughModal({
         </div>
 
         {/* Body */}
-        <div className="overflow-y-auto p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="overflow-y-auto p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
           {/* Interactive SVG schematic */}
           <div className="lg:col-span-7 bg-canvas rounded-lg border border-line p-4 sm:p-6">
             <div className="aspect-[16/10] w-full flex items-center justify-center">
@@ -159,7 +159,7 @@ export function SystemWalkthroughModal({
                 onClose();
                 onRequestQuote(system.name);
               }}
-              className="mt-2 inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer"
+              className="mt-2 inline-flex items-center justify-center min-h-[48px] px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer"
             >
               Request quote for {system.name}
             </button>

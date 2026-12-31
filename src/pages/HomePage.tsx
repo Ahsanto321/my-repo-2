@@ -77,10 +77,10 @@ export function HomePage({ onNavigate, onRequestQuote, onOpenWalkthrough }: Home
         />
 
         {/* Hero Headline Stack */}
-        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-32 sm:pt-36 pb-12 sm:pb-16 text-center flex flex-col items-center">
+        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-24 sm:pt-36 pb-10 sm:pb-16 text-center flex flex-col items-center">
           <h1
             data-hero-reveal
-            className="font-display text-[clamp(2.75rem,6vw,5rem)] leading-[1.08] text-white"
+            className="font-display text-[clamp(2.35rem,6vw,5rem)] leading-[1.08] text-white"
           >
             Save space,
             <br />
@@ -89,19 +89,19 @@ export function HomePage({ onNavigate, onRequestQuote, onOpenWalkthrough }: Home
 
           <p
             data-hero-reveal
-            className="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed text-[#F7F6F2]/92 max-w-xl"
+            className="mt-4 sm:mt-6 text-[15px] sm:text-lg leading-relaxed text-[#F7F6F2]/92 max-w-xl"
           >
             {COMPANY.heroSubline}
           </p>
 
           <div
             data-hero-reveal
-            className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none"
           >
             <button
               type="button"
               onClick={() => onNavigate('products-services')}
-              className="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all shadow-[0_8px_28px_rgba(252,204,0,0.28)] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center min-h-[48px] px-8 py-3 text-base font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all shadow-[0_8px_28px_rgba(252,204,0,0.28)] cursor-pointer whitespace-nowrap"
             >
               Explore our systems
             </button>
@@ -109,7 +109,7 @@ export function HomePage({ onNavigate, onRequestQuote, onOpenWalkthrough }: Home
             <button
               type="button"
               onClick={() => onOpenWalkthrough(activeSystem.id)}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white hover:text-tangent-gold transition-colors cursor-pointer whitespace-nowrap underline underline-offset-4 decoration-white/40 hover:decoration-tangent-gold"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium text-white hover:text-tangent-gold transition-colors cursor-pointer whitespace-nowrap underline underline-offset-4 decoration-white/40 hover:decoration-tangent-gold"
             >
               <Play className="w-3.5 h-3.5" />
               <span>Watch system walkthrough</span>
@@ -118,11 +118,11 @@ export function HomePage({ onNavigate, onRequestQuote, onOpenWalkthrough }: Home
         </div>
 
         {/* Clean Split Showcase Design elevated right into the Hero fold */}
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pb-16 lg:pb-20">
-          {/* Interactive System Switcher */}
-          <div data-hero-reveal className="flex justify-center mb-5">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pb-12 sm:pb-16 lg:pb-20">
+          {/* Interactive System Switcher — single crisp row on mobile phones */}
+          <div data-hero-reveal className="flex justify-center mb-4 sm:mb-5">
             <div
-              className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-[#F7F6F2]/92 backdrop-blur-md border border-ink/10 shadow-sm"
+              className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto items-center gap-1 p-1 sm:p-1.5 rounded-full bg-[#F7F6F2]/92 backdrop-blur-md border border-ink/10 shadow-sm"
               role="tablist"
               aria-label="Featured parking system"
             >
@@ -135,7 +135,7 @@ export function HomePage({ onNavigate, onRequestQuote, onOpenWalkthrough }: Home
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveSystemId(sys.id)}
-                    className={`px-5 py-2 text-sm font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-[42px] px-2 sm:px-5 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all whitespace-nowrap text-center cursor-pointer ${
                       selected
                         ? 'bg-ink text-white shadow-sm'
                         : 'text-ink-muted hover:text-ink'
@@ -179,18 +179,18 @@ export function HomePage({ onNavigate, onRequestQuote, onOpenWalkthrough }: Home
                 </ul>
               </div>
 
-              <div className="pt-5 border-t border-line flex flex-wrap items-center gap-3">
+              <div className="pt-5 border-t border-line flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onRequestQuote(activeSystem.name)}
-                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[46px] px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
                 >
                   Request Quote
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenWalkthrough(activeSystem.id)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-ink border border-line-strong bg-canvas hover:bg-surface-subtle rounded-full transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-5 py-3 text-sm font-semibold text-ink border border-line-strong bg-canvas hover:bg-surface-subtle rounded-full transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Play className="w-4 h-4 text-ink" />
                   <span>Motion Diagram</span>
@@ -198,7 +198,7 @@ export function HomePage({ onNavigate, onRequestQuote, onOpenWalkthrough }: Home
                 <button
                   type="button"
                   onClick={() => onNavigate('solutions', activeSystem.id)}
-                  className="ml-auto text-sm font-semibold text-ink hover:text-tangent-gold-ink transition-colors cursor-pointer underline underline-offset-4 whitespace-nowrap"
+                  className="sm:ml-auto min-h-[40px] text-center sm:text-left text-sm font-semibold text-ink hover:text-tangent-gold-ink transition-colors cursor-pointer underline underline-offset-4 whitespace-nowrap"
                 >
                   View details
                 </button>
@@ -227,11 +227,11 @@ export function HomePage({ onNavigate, onRequestQuote, onOpenWalkthrough }: Home
         </div>
       </section>
 
-      {/* Quick topic strip */}
+      {/* Quick topic strip — compact 2x2 thumb grid on phones */}
       <section className="border-b border-line bg-canvas">
         <div
           data-stagger
-          className="max-w-7xl mx-auto px-5 sm:px-8 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+          className="max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"
         >
           {quickTopics.map((topic) => {
             const Icon = topic.icon;
@@ -241,12 +241,12 @@ export function HomePage({ onNavigate, onRequestQuote, onOpenWalkthrough }: Home
                 type="button"
                 data-stagger-item
                 onClick={topic.action}
-                className="flex items-center gap-3.5 px-4 py-3.5 rounded-xl border border-line bg-surface hover:border-ink/30 active:scale-[0.99] transition-all text-left cursor-pointer group"
+                className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-3.5 min-h-[56px] px-3.5 sm:px-4 py-3 rounded-xl border border-line bg-surface hover:border-ink/30 active:scale-[0.99] transition-all text-left cursor-pointer group"
               >
-                <div className="w-10 h-10 rounded-full bg-surface-subtle flex items-center justify-center shrink-0 text-ink group-hover:bg-tangent-gold transition-colors">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-subtle flex items-center justify-center shrink-0 text-ink group-hover:bg-tangent-gold transition-colors">
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-sm font-semibold text-ink truncate">
+                <span className="text-xs sm:text-sm font-semibold text-ink leading-snug">
                   {topic.label}
                 </span>
               </button>
