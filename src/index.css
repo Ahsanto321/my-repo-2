@@ -5,25 +5,30 @@
   --font-sans: "Nunito Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "Nunito Sans", system-ui, -apple-system, sans-serif;
 
-  /* Authentic Tangent Multiparking Logo Palette */
+  /* Authentic Tangent Multiparking Brand Gold */
   --color-tangent-gold: #FCCC00;
   --color-tangent-gold-hover: #E5B800;
-  --color-tangent-gold-ink: #8C6D00;
-  --color-tangent-grey: #808080;
-  --color-tangent-charcoal: #181818;
+  --color-tangent-gold-ink: #FCCC00;
+  --color-tangent-grey: #8C9BB2;
+  --color-tangent-charcoal: #0B121E;
 
-  /* Architectural Neutral System */
-  --color-canvas: #F7F6F2;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #EEEDE8;
-  --color-ink: #181818;
-  --color-ink-muted: #525252;
-  --color-ink-subtle: #737373;
-  --color-line: #E2E0D8;
-  --color-line-strong: #C9C6BC;
-  --color-accent: #181818;
-  --color-accent-hover: #2E2E2E;
-  --color-accent-soft: #FCF6D8;
+  /* Rich Midnight Architectural Navy-Slate Palette */
+  --color-canvas: #0B121E;
+  --color-surface: #121B2B;
+  --color-surface-subtle: #1A2639;
+  --color-ink: #F4F1EA;
+  --color-ink-muted: #A6B4C8;
+  --color-ink-subtle: #74849E;
+  --color-line: #223048;
+  --color-line-strong: #374B6A;
+  --color-accent: #FCCC00;
+  --color-accent-hover: #E5B800;
+  --color-accent-soft: #222014;
+}
+
+:root {
+  --ease-kinetic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
@@ -56,14 +61,362 @@
     outline: 2px solid var(--color-tangent-gold);
     outline-offset: 2px;
   }
+
+  ::selection {
+    background-color: var(--color-tangent-gold);
+    color: #14161A;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+/* Global top scroll progress hairline */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background-color: var(--color-tangent-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 80;
+  pointer-events: none;
+}
+
+/* Sliding curtain fill rounded button (crisp flat, zero glow) */
+.btn-kinetic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  border-radius: 9999px;
+  transform: translate3d(0, 0, 0);
+  transition: transform 220ms var(--ease-spring), color 240ms var(--ease-kinetic), border-color 240ms var(--ease-kinetic);
+}
+
+.btn-kinetic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(104%);
+  border-radius: inherit;
+  transition: transform 320ms var(--ease-kinetic);
+}
+
+.btn-kinetic:hover {
+  transform: translateY(-2.5px) scale(1.02);
+}
+
+.btn-kinetic:hover::before,
+.btn-kinetic:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.btn-kinetic:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+
+/* Gold primary -> fills deep navy on hover */
+.btn-kinetic-accent {
+  background-color: var(--color-tangent-gold);
+  color: #0B121E;
+}
+.btn-kinetic-accent::before {
+  background-color: #162338;
+}
+.btn-kinetic-accent:hover,
+.btn-kinetic-accent:focus-visible {
+  color: var(--color-tangent-gold);
+}
+
+/* Navy dark button -> fills gold on hover */
+.btn-kinetic-support {
+  background-color: #0B121E;
+  color: #F4F1EA;
+}
+.btn-kinetic-support::before {
+  background-color: var(--color-tangent-gold);
+}
+.btn-kinetic-support:hover,
+.btn-kinetic-support:focus-visible {
+  color: #0B121E;
+}
+
+/* Outline button on dark navy -> fills gold on hover */
+.btn-kinetic-outline {
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line-strong);
+}
+.btn-kinetic-outline::before {
+  background-color: var(--color-tangent-gold);
+}
+.btn-kinetic-outline:hover,
+.btn-kinetic-outline:focus-visible {
+  color: #0B121E;
+  border-color: var(--color-tangent-gold);
+}
+
+/* Dark-surface outline -> fills gold on hover */
+.btn-kinetic-outline-light {
+  background-color: transparent;
+  color: #F2EFE9;
+  border: 1px solid rgba(242, 239, 233, 0.28);
+}
+.btn-kinetic-outline-light::before {
+  background-color: var(--color-tangent-gold);
+}
+.btn-kinetic-outline-light:hover,
+.btn-kinetic-outline-light:focus-visible {
+  color: #14161A;
+  border-color: var(--color-tangent-gold);
+}
+
+/* Dual-direction underline wipe on text links */
+.link-kinetic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.link-kinetic::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: var(--color-tangent-gold);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms var(--ease-kinetic);
+}
+
+.link-kinetic:hover::after,
+.link-kinetic:focus-visible::after,
+.link-kinetic[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Architectural Depth Layers — Midnight Navy-Slate bevel lighting & soft contact shadows (zero neon glow) */
+.depth-slab {
+  position: relative;
+  background-image: linear-gradient(180deg, rgba(166, 180, 200, 0.045) 0%, rgba(166, 180, 200, 0) 26%, rgba(4, 8, 16, 0.3) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(215, 228, 245, 0.085),
+    inset 0 -1px 0 rgba(3, 7, 14, 0.55),
+    0 24px 60px -22px rgba(2, 6, 14, 0.8);
+}
+
+.depth-well {
+  position: relative;
+  background-color: #070C15;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(64, 98, 152, 0.1), transparent 72%),
+    linear-gradient(180deg, rgba(2, 6, 14, 0.5) 0%, rgba(2, 6, 14, 0) 18%, rgba(2, 6, 14, 0) 82%, rgba(2, 6, 14, 0.55) 100%);
+  box-shadow:
+    inset 0 18px 36px -22px rgba(2, 6, 14, 0.9),
+    inset 0 -18px 36px -22px rgba(2, 6, 14, 0.9);
+}
+
+.depth-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(185, 208, 240, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(185, 208, 240, 0.042) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+.depth-frame {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 36px 80px -28px rgba(0, 0, 0, 0.88),
+    0 12px 28px -12px rgba(0, 0, 0, 0.65);
+}
+
+.depth-bay-shadow {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -24px 48px -12px rgba(0, 0, 0, 0.72),
+    0 22px 48px -20px rgba(0, 0, 0, 0.78);
+}
+
+.depth-waterline {
+  position: relative;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Subtle dark card lift + tactile depth + bottom gold wipe bar */
+.card-kinetic {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 34px -18px rgba(0, 0, 0, 0.68);
+  transition: transform 280ms var(--ease-kinetic), border-color 240ms var(--ease-kinetic), box-shadow 280ms var(--ease-kinetic);
+}
+
+.card-kinetic::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--color-tangent-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 340ms var(--ease-kinetic);
+  pointer-events: none;
+}
+
+.card-kinetic:hover {
+  transform: translateY(-4px);
+  border-color: rgba(252, 204, 0, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 26px 52px -20px rgba(0, 0, 0, 0.85);
+}
+
+.card-kinetic:hover::after {
+  transform: scaleX(1);
+}
+
+.card-kinetic:active {
+  transform: translateY(-1px) scale(0.992);
+}
+
+/* Smooth zoom inside image frames */
+.media-kinetic img {
+  transition: transform 560ms var(--ease-kinetic);
+}
+.media-kinetic:hover img {
+  transform: scale(1.04);
+}
+
+/* Active tab spring press */
+.tab-kinetic {
+  transition: transform 200ms var(--ease-kinetic), background-color 240ms var(--ease-kinetic), color 240ms var(--ease-kinetic);
+  cursor: pointer;
+}
+.tab-kinetic:active {
+  transform: scale(0.95);
+}
+
+@keyframes routeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.route-enter {
+  animation: routeEnter 400ms var(--ease-kinetic) both;
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.modal-reveal {
+  animation: modalReveal 300ms var(--ease-kinetic) both;
+}
+
+@keyframes drawerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.drawer-reveal {
+  animation: drawerReveal 240ms var(--ease-kinetic) both;
+}
+
+@keyframes photoFade {
+  from {
+    opacity: 0.3;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.photo-fade {
+  animation: photoFade 380ms var(--ease-kinetic) both;
+}
+
+/* Subtle flat architectural click ring on dark ground */
+@keyframes clickRippleBurst {
+  0% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.9);
+  }
+}
+.click-ripple-burst {
+  position: fixed;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(252, 204, 0, 0.45);
+  pointer-events: none;
+  z-index: 9999;
+  animation: clickRippleBurst 380ms var(--ease-kinetic) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-diagram {
+  .scroll-progress-bar,
+  .click-ripple-burst {
+    display: none;
+  }
+  .btn-kinetic,
+  .btn-kinetic::before,
+  .link-kinetic::after,
+  .card-kinetic,
+  .card-kinetic::after,
+  .media-kinetic img,
+  .tab-kinetic,
+  .route-enter,
+  .modal-reveal,
+  .drawer-reveal,
+  .photo-fade {
     animation: none !important;
+    transition: none !important;
   }
 }

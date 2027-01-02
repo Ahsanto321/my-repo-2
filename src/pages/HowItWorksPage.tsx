@@ -23,11 +23,15 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
     <div ref={containerRef} className="pt-24 sm:pt-28">
       <section className="border-b border-line bg-surface">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16">
-          <div data-hero-reveal className="max-w-3xl space-y-4">
+          <div className="max-w-3xl space-y-4">
             <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.1] text-ink">
-              From site plan to installation and TMC Occupancy Certificate readiness.
+              <span className="mask-line">
+                <span data-text-mask="hero" className="block">
+                  From site plan to installation and TMC Occupancy Certificate readiness.
+                </span>
+              </span>
             </h1>
-            <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
+            <p data-hero-reveal className="text-base sm:text-lg text-ink-muted leading-relaxed">
               Every project is managed end-to-end between our Mumbra office and Kausa manufacturing unit.
             </p>
           </div>
@@ -41,7 +45,7 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
             <article
               key={step.title}
               data-stagger-item
-              className="p-6 rounded-2xl bg-surface border border-line flex flex-col gap-3"
+              className="card-kinetic p-6 rounded-2xl bg-surface border border-line flex flex-col gap-3"
             >
               <h2 className="font-display text-2xl sm:text-3xl text-ink">
                 {step.title}
@@ -53,25 +57,30 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
           ))}
         </div>
 
-        {/* Interactive Motion Walkthrough cards */}
+        {/* Interactive 3D Walkthrough cards */}
         <div className="mt-16 pt-14 border-t border-line">
-          <div data-reveal className="max-w-2xl mb-8 space-y-2">
+          <div className="max-w-2xl mb-8 space-y-2">
             <h2 className="font-display text-3xl sm:text-5xl text-ink">
-              Interactive motion walkthroughs
+              <span className="mask-line">
+                <span data-text-mask className="block">
+                  Interactive 3D demonstrations
+                </span>
+              </span>
             </h2>
-            <p className="text-sm sm:text-base text-ink-muted">
-              Select a system to inspect how platforms lift, shift, and retrieve vehicles.
+            <p data-reveal className="text-sm sm:text-base text-ink-muted">
+              Select a system to orbit, scrub, and inspect how platforms lift, shift, and retrieve vehicles in 3D.
             </p>
           </div>
 
-          <div data-stagger className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div data-stagger className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PARKING_SYSTEMS.map((system) => (
               <button
                 key={system.id}
                 type="button"
                 data-stagger-item
+                data-magnetic="0.16"
                 onClick={() => onOpenWalkthrough(system.id)}
-                className="text-left p-6 rounded-2xl bg-surface border border-line hover:border-ink/30 hover:shadow-sm transition-all flex flex-col justify-between gap-5 cursor-pointer group"
+                className="card-kinetic text-left p-6 bg-surface border border-line flex flex-col justify-between gap-5 cursor-pointer group"
               >
                 <div>
                   <h3 className="font-display text-2xl sm:text-3xl text-ink group-hover:text-tangent-gold-ink transition-colors">
@@ -81,9 +90,9 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
                     {system.summary}
                   </p>
                 </div>
-                <div className="inline-flex items-center gap-2 text-sm font-semibold text-ink group-hover:text-tangent-gold-ink transition-colors">
+                <div className="link-kinetic inline-flex items-center gap-2 text-sm font-semibold text-ink w-fit">
                   <Play className="w-4 h-4" />
-                  <span>Open diagram</span>
+                  <span>Open 3D view</span>
                 </div>
               </button>
             ))}
@@ -94,9 +103,13 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
       {/* FAQ Section */}
       <section id="faq" className="border-t border-line bg-surface py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <div data-reveal className="mb-10">
+          <div className="mb-10">
             <h2 className="font-display text-3xl sm:text-5xl text-ink">
-              Frequently Asked Questions
+              <span className="mask-line">
+                <span data-text-mask className="block">
+                  Frequently Asked Questions
+                </span>
+              </span>
             </h2>
           </div>
 
@@ -110,8 +123,9 @@ export function HowItWorksPage({ onNavigate, onOpenWalkthrough }: HowItWorksPage
             </p>
             <button
               type="button"
+              data-magnetic="0.2"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
+              className="btn-kinetic btn-kinetic-accent w-full sm:w-auto min-h-[48px] px-6 py-3 text-sm font-semibold rounded-full whitespace-nowrap"
             >
               Talk to our team
             </button>

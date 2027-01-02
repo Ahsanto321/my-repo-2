@@ -1,5 +1,8 @@
+import { useRef } from 'react';
 import { Mail, Phone, Clock, MapPin } from 'lucide-react';
-import { COMPANY, MEDIA, PARKING_SYSTEMS, type ParkingSystem, type RouteId } from '../data/tangent';
+import { COMPANY, PARKING_SYSTEMS, type ParkingSystem, type RouteId } from '../data/tangent';
+import { useMagneticInteraction } from '../lib/motion';
+import { TangentLogo } from './TangentLogo';
 
 interface FooterProps {
   onNavigate: (route: RouteId, system?: ParkingSystem['id']) => void;
@@ -15,16 +18,22 @@ const FOOTER_LINKS: { id: RouteId; label: string }[] = [
 ];
 
 export function Footer({ onNavigate }: FooterProps) {
+  const footerRef = useRef<HTMLElement>(null);
+  useMagneticInteraction(footerRef, 'footer');
+
   return (
-    <footer className="relative bg-[#141414] text-[#F2F1EC] border-t-2 border-tangent-gold">
+    <footer
+      ref={footerRef}
+      className="relative bg-[#060B13] text-[#F4F1EA] border-t border-tangent-gold/25"
+    >
       {/* Top CTA Band */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-14 lg:pt-20 lg:pb-16 border-b border-white/10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="max-w-2xl space-y-3">
-            <h2 className="font-display text-3xl sm:text-5xl leading-[1.1] text-white">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-8 lg:pt-12 lg:pb-10 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="font-display text-2xl sm:text-4xl leading-[1.1] text-white">
               Ready to amplify your parking space?
             </h2>
-            <p className="text-sm sm:text-base text-[#B5B5B0] leading-relaxed max-w-xl">
+            <p className="text-sm text-[#B5B5B0] leading-relaxed max-w-xl">
               Share your site plan with our Mumbra, Thane team for a custom quotation on StackPark, GridPark, or ParkingTower.
             </p>
           </div>
@@ -32,16 +41,18 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
             <button
               type="button"
+              data-magnetic="0.22"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-8 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer whitespace-nowrap"
+              className="btn-kinetic btn-kinetic-accent w-full sm:w-auto min-h-[44px] px-7 py-2.5 text-sm font-semibold rounded-full whitespace-nowrap"
             >
               Request a Quote
             </button>
             <a
               href={COMPANY.phoneHref}
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-6 py-3 text-sm font-medium text-white border border-white/25 hover:border-tangent-gold hover:text-tangent-gold rounded-full transition-colors whitespace-nowrap tabular-nums"
+              data-magnetic="0.18"
+              className="btn-kinetic btn-kinetic-outline-light gap-2 w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-full whitespace-nowrap tabular-nums"
             >
-              <Phone className="w-4 h-4" />
+              <Phone className="w-4 h-4 shrink-0" />
               <span>{COMPANY.phoneDisplay}</span>
             </a>
           </div>
@@ -49,8 +60,8 @@ export function Footer({ onNavigate }: FooterProps) {
       </div>
 
       {/* Main Directory Grid */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-9 lg:py-11">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-7">
           <div className="lg:col-span-4 space-y-5">
             <a
               href="#home"
@@ -59,13 +70,9 @@ export function Footer({ onNavigate }: FooterProps) {
                 onNavigate('home');
               }}
               aria-label="Tangent Multiparking Home"
-              className="inline-flex items-center bg-[#F7F6F2] rounded-xl px-4 py-2.5 shadow-sm hover:opacity-95 transition-opacity"
+              className="inline-flex items-center transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
             >
-              <img
-                src={MEDIA.logo}
-                alt={MEDIA.logoAlt}
-                className="h-9 w-auto object-contain"
-              />
+              <TangentLogo tone="light" className="h-11 w-auto" />
             </a>
             <p className="text-sm leading-relaxed text-[#B5B5B0] max-w-xs">
               {COMPANY.positioning} {COMPANY.tagline}
@@ -89,7 +96,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       e.preventDefault();
                       onNavigate(link.id);
                     }}
-                    className="text-sm text-[#D1D1CC] hover:text-tangent-gold transition-colors w-fit"
+                    className="link-kinetic text-sm text-[#D1D1CC] hover:text-tangent-gold transition-colors w-fit"
                   >
                     {link.label}
                   </a>
@@ -110,7 +117,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       e.preventDefault();
                       onNavigate('solutions', sys.id);
                     }}
-                    className="text-sm text-[#D1D1CC] hover:text-tangent-gold transition-colors w-fit"
+                    className="link-kinetic text-sm text-[#D1D1CC] hover:text-tangent-gold transition-colors w-fit"
                   >
                     {sys.name}
                   </a>
@@ -148,14 +155,14 @@ export function Footer({ onNavigate }: FooterProps) {
               <div className="space-y-2.5 text-sm">
                 <a
                   href={COMPANY.phoneHref}
-                  className="flex items-center gap-2.5 text-white hover:text-tangent-gold transition-colors tabular-nums"
+                  className="link-kinetic gap-2.5 text-white hover:text-tangent-gold transition-colors tabular-nums w-fit"
                 >
                   <Phone className="w-4 h-4 shrink-0 text-tangent-gold" />
                   <span>{COMPANY.phoneDisplay}</span>
                 </a>
                 <a
                   href={COMPANY.emailHref}
-                  className="flex items-center gap-2.5 text-white hover:text-tangent-gold transition-colors break-all"
+                  className="link-kinetic gap-2.5 text-white hover:text-tangent-gold transition-colors break-all w-fit"
                 >
                   <Mail className="w-4 h-4 shrink-0 text-tangent-gold" />
                   <span>{COMPANY.email}</span>

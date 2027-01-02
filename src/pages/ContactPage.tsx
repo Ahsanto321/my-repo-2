@@ -91,11 +91,15 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
     <div ref={containerRef} className="pt-24 sm:pt-28">
       <section className="border-b border-line bg-surface">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16">
-          <div data-hero-reveal className="max-w-2xl space-y-4">
+          <div className="max-w-2xl space-y-4">
             <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.1] text-ink">
-              Request a custom parking quote.
+              <span className="mask-line">
+                <span data-text-mask="hero" className="block">
+                  Request a custom parking quote.
+                </span>
+              </span>
             </h1>
-            <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
+            <p data-hero-reveal className="text-base sm:text-lg text-ink-muted leading-relaxed">
               Share your site details or reach our office and factory in Mumbra, Thane directly.
             </p>
           </div>
@@ -106,7 +110,7 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
         {/* Form column */}
         <div data-reveal className="lg:col-span-7 bg-surface rounded-xl border border-line p-6 sm:p-8">
           {submitted ? (
-            <div className="space-y-5 py-4">
+            <div className="space-y-5 py-4 route-enter">
               <div className="w-11 h-11 rounded-full bg-accent-soft text-tangent-gold-ink flex items-center justify-center">
                 <Check className="w-5 h-5" />
               </div>
@@ -126,19 +130,21 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
                 <a
                   href={mailtoHref}
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-6 py-3 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover rounded-full transition-colors"
+                  data-magnetic="0.2"
+                  className="btn-kinetic btn-kinetic-accent gap-2 w-full sm:w-auto min-h-[46px] px-6 py-3 text-sm font-semibold rounded-full whitespace-nowrap"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4 shrink-0" />
                   <span>Open in Email App</span>
                 </a>
                 <button
                   type="button"
+                  data-magnetic="0.18"
                   onClick={() => handleCopy(buildInquiryBody(), 'inquiry')}
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-4 py-3 text-sm font-semibold text-ink border border-line-strong bg-canvas hover:bg-surface-subtle rounded-full transition-colors cursor-pointer"
+                  className="btn-kinetic btn-kinetic-outline gap-2 w-full sm:w-auto min-h-[46px] px-4 py-3 text-sm font-semibold rounded-full whitespace-nowrap"
                 >
                   {copiedKey === 'inquiry' ? (
                     <>
-                      <Check className="w-4 h-4 text-tangent-gold-ink" />
+                      <Check className="w-4 h-4" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -151,7 +157,7 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="text-sm font-medium text-ink-muted hover:text-ink underline underline-offset-4 min-h-[44px] px-2 py-2 cursor-pointer"
+                  className="link-kinetic text-sm font-medium text-ink-muted hover:text-ink min-h-[44px] px-2 py-2"
                 >
                   Edit details
                 </button>
@@ -268,7 +274,8 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-7 py-3.5 text-sm font-semibold text-ink bg-tangent-gold hover:bg-tangent-gold-hover active:scale-[0.98] rounded-full transition-all cursor-pointer"
+                data-magnetic="0.2"
+                className="btn-kinetic btn-kinetic-accent w-full sm:w-auto min-h-[48px] px-7 py-3.5 text-sm font-semibold rounded-full whitespace-nowrap"
               >
                 Prepare Quote Inquiry
               </button>
@@ -278,19 +285,19 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
 
         {/* Direct Contact & Locations */}
         <div data-stagger className="lg:col-span-5 space-y-5">
-          <div data-stagger-item className="p-6 rounded-xl bg-surface border border-line space-y-4">
+          <div data-stagger-item className="card-kinetic p-6 rounded-xl bg-surface border border-line space-y-4">
             <h2 className="font-display text-lg font-bold text-ink">Direct Contact</h2>
             <div className="space-y-1 text-sm">
               <a
                 href={COMPANY.phoneHref}
-                className="flex items-center gap-3 min-h-[44px] text-ink hover:text-tangent-gold-ink transition-colors tabular-nums font-medium"
+                className="link-kinetic gap-3 min-h-[44px] text-ink hover:text-tangent-gold-ink transition-colors tabular-nums font-medium w-fit"
               >
                 <Phone className="w-4 h-4 text-tangent-gold-ink shrink-0" />
                 <span>{COMPANY.phoneDisplay}</span>
               </a>
               <a
                 href={COMPANY.emailHref}
-                className="flex items-center gap-3 min-h-[44px] text-ink hover:text-tangent-gold-ink transition-colors font-medium break-all"
+                className="link-kinetic gap-3 min-h-[44px] text-ink hover:text-tangent-gold-ink transition-colors font-medium break-all w-fit"
               >
                 <Mail className="w-4 h-4 text-tangent-gold-ink shrink-0" />
                 <span>{COMPANY.email}</span>
@@ -305,7 +312,7 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
             </div>
           </div>
 
-          <div data-stagger-item className="p-6 rounded-xl bg-surface border border-line space-y-3">
+          <div data-stagger-item className="card-kinetic p-6 rounded-xl bg-surface border border-line space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-display text-lg font-semibold text-ink flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-tangent-gold-ink shrink-0" />
@@ -314,7 +321,7 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
               <button
                 type="button"
                 onClick={() => handleCopy(COMPANY.officeAddress, 'office')}
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 -mr-2.5 rounded-md hover:bg-surface-subtle text-xs font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer"
+                className="tab-kinetic inline-flex items-center gap-1.5 min-h-[40px] px-2.5 -mr-2.5 rounded-md hover:bg-surface-subtle text-xs font-semibold text-ink-muted hover:text-ink transition-colors"
               >
                 {copiedKey === 'office' ? <Check className="w-3.5 h-3.5 text-tangent-gold-ink" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedKey === 'office' ? 'Copied' : 'Copy'}</span>
@@ -325,7 +332,7 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
             </p>
           </div>
 
-          <div data-stagger-item className="p-6 rounded-xl bg-surface border border-line space-y-3">
+          <div data-stagger-item className="card-kinetic p-6 rounded-xl bg-surface border border-line space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-display text-lg font-semibold text-ink flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-tangent-gold-ink shrink-0" />
@@ -334,7 +341,7 @@ export function ContactPage({ preselectedSystem }: ContactPageProps) {
               <button
                 type="button"
                 onClick={() => handleCopy(COMPANY.factoryAddress, 'factory')}
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 -mr-2.5 rounded-md hover:bg-surface-subtle text-xs font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer"
+                className="tab-kinetic inline-flex items-center gap-1.5 min-h-[40px] px-2.5 -mr-2.5 rounded-md hover:bg-surface-subtle text-xs font-semibold text-ink-muted hover:text-ink transition-colors"
               >
                 {copiedKey === 'factory' ? <Check className="w-3.5 h-3.5 text-tangent-gold-ink" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedKey === 'factory' ? 'Copied' : 'Copy'}</span>

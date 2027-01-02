@@ -1,4 +1,4 @@
-import heroArchitectureImg from '../assets/images/hero_multiparking_architecture_1798723017551.jpg';
+import heroArchitectureImg from '../assets/images/hero_luxury_multiparking_1798826543028.jpg';
 import stackParkImg from '../assets/images/system_stackpark_1798723017750.jpg';
 import gridParkImg from '../assets/images/system_gridpark_1798723018216.jpg';
 import parkingTowerImg from '../assets/images/system_parkingtower_1798723018368.jpg';
@@ -42,7 +42,7 @@ export const MEDIA = {
   logo: tangentLogoImg,
   logoAlt: 'Tangent Multiparking',
   hero: heroArchitectureImg,
-  heroAlt: 'Multi-level automated steel and concrete parking structure in daylight',
+  heroAlt: 'Minimalist multi-level dark steel automated parking pavilion illuminated by warm recessed architectural edge lighting at dusk',
   facility: engineeringFacilityImg,
   facilityAlt: 'Structural steel fabrication workshop assembling parking platforms',
 };

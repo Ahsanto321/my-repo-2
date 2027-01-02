@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { SystemWalkthroughModal } from './components/SystemWalkthroughModal';
@@ -8,7 +8,8 @@ import { SolutionsPage } from './pages/SolutionsPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
-import { initSmoothScroll, scrollToTop } from './lib/motion';
+import { initSmoothScroll, initScrollProgressBar, scrollToTop } from './lib/motion';
+import { playClickSound, spawnClickRipple } from './lib/sound';
 import type { ParkingSystem, RouteId } from './data/tangent';
 
 const VALID_ROUTES: RouteId[] = ['home', 'products-services', 'solutions', 'how-it-works', 'about', 'contact'];
@@ -40,10 +41,35 @@ export default function App() {
   const [walkthroughOpen, setWalkthroughOpen] = useState(false);
   const [walkthroughSystem, setWalkthroughSystem] = useState<ParkingSystem['id']>('stackpark');
   const [quoteSystem, setQuoteSystem] = useState<string | undefined>(undefined);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const cleanupLenis = initSmoothScroll();
-    return cleanupLenis;
+    const cleanupProgress = initScrollProgressBar(progressBarRef);
+
+    const onGlobalClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const interactive = target.closest('button, a, [role="tab"]');
+      if (!interactive) return;
+
+      // Fun ripple burst at exact click coordinates
+      spawnClickRipple(e.clientX, e.clientY);
+
+      if (interactive.hasAttribute('data-silent')) return;
+      if (interactive.getAttribute('role') === 'tab') {
+        playClickSound('switch');
+      } else {
+        playClickSound('click');
+      }
+    };
+    window.addEventListener('click', onGlobalClick, true);
+
+    return () => {
+      window.removeEventListener('click', onGlobalClick, true);
+      cleanupProgress();
+      cleanupLenis();
+    };
   }, []);
 
   useEffect(() => {
@@ -87,9 +113,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink">
+      {/* Hairline GSAP Scroll Progress Bar */}
+      <div ref={progressBarRef} aria-hidden="true" className="scroll-progress-bar" />
+
       <Navbar activeRoute={route} onNavigate={(r) => navigate(r)} />
 
-      <main className="flex-1">
+      <main
+        key={`${route}-${systemFilter}`}
+        className="relative z-10 flex-1 bg-canvas route-enter border-b border-tangent-gold/30 shadow-[0_36px_90px_rgba(0,0,0,0.92)]"
+      >
         {route === 'home' && (
           <HomePage
             onNavigate={navigate}
@@ -125,7 +157,9 @@ export default function App() {
         )}
       </main>
 
-      <Footer onNavigate={navigate} />
+      <div className="relative [@media(min-width:1024px)_and_(min-height:660px)]:sticky [@media(min-width:1024px)_and_(min-height:660px)]:bottom-0 [@media(min-width:1024px)_and_(min-height:660px)]:z-0">
+        <Footer onNavigate={navigate} />
+      </div>
 
       <SystemWalkthroughModal
         isOpen={walkthroughOpen}
