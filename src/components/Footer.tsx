@@ -27,8 +27,8 @@ export function Footer({ onNavigate }: FooterProps) {
       className="relative bg-[#060B13] text-[#F4F1EA] border-t border-tangent-gold/25"
     >
       {/* Top CTA Band */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-8 lg:pt-12 lg:pb-10 border-b border-white/10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-9 pb-7 lg:pt-12 lg:pb-10 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
           <div className="max-w-2xl space-y-2">
             <h2 className="font-display text-2xl sm:text-4xl leading-[1.1] text-white">
               Ready to amplify your parking space?
@@ -38,7 +38,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
             <button
               type="button"
               data-magnetic="0.22"
@@ -60,9 +60,9 @@ export function Footer({ onNavigate }: FooterProps) {
       </div>
 
       {/* Main Directory Grid */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-9 lg:py-11">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-7">
-          <div className="lg:col-span-4 space-y-5">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 lg:py-11">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7 lg:gap-7">
+          <div className="lg:col-span-4 space-y-4">
             <a
               href="#home"
               onClick={(e) => {
@@ -72,7 +72,7 @@ export function Footer({ onNavigate }: FooterProps) {
               aria-label="Tangent Multiparking Home"
               className="inline-flex items-center transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
             >
-              <TangentLogo tone="light" className="h-11 w-auto" />
+              <TangentLogo tone="light" className="h-10 sm:h-11 w-auto" />
             </a>
             <p className="text-sm leading-relaxed text-[#B5B5B0] max-w-xs">
               {COMPANY.positioning} {COMPANY.tagline}
@@ -82,9 +82,9 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
           </div>
 
-          <div className="lg:col-span-2 grid grid-cols-2 lg:grid-cols-1 gap-8">
+          <div className="lg:col-span-2 grid grid-cols-2 lg:grid-cols-1 gap-6 sm:gap-8">
             <div className="space-y-3">
-              <h3 className="font-display text-xl text-tangent-gold">
+              <h3 className="font-display text-lg sm:text-xl text-tangent-gold">
                 Company
               </h3>
               <nav aria-label="Footer navigation" className="flex flex-col gap-2">
@@ -105,7 +105,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div className="space-y-3 lg:pt-2">
-              <h3 className="font-display text-xl text-tangent-gold">
+              <h3 className="font-display text-lg sm:text-xl text-tangent-gold">
                 Systems
               </h3>
               <nav aria-label="Systems navigation" className="flex flex-col gap-2">
@@ -126,33 +126,33 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-3 space-y-6">
-            <div className="space-y-2">
-              <h3 className="flex items-center gap-2 font-display text-xl text-tangent-gold">
+          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 sm:gap-6">
+            <div className="space-y-1.5">
+              <h3 className="flex items-center gap-2 font-display text-lg sm:text-xl text-tangent-gold">
                 <MapPin className="w-4 h-4 shrink-0" />
                 <span>Office</span>
               </h3>
-              <p className="text-sm leading-relaxed text-[#C4C4BE]">
+              <p className="text-sm leading-relaxed text-[#C4C4BE] break-words">
                 {COMPANY.officeAddress}
               </p>
             </div>
-            <div className="space-y-2 pt-3 border-t border-white/10">
-              <h3 className="flex items-center gap-2 font-display text-xl text-tangent-gold">
+            <div className="space-y-1.5 sm:pt-0 pt-3 sm:border-t-0 border-t border-white/10 lg:pt-3 lg:border-t">
+              <h3 className="flex items-center gap-2 font-display text-lg sm:text-xl text-tangent-gold">
                 <MapPin className="w-4 h-4 shrink-0" />
                 <span>Factory</span>
               </h3>
-              <p className="text-sm leading-relaxed text-[#C4C4BE]">
+              <p className="text-sm leading-relaxed text-[#C4C4BE] break-words">
                 {COMPANY.factoryAddress}
               </p>
             </div>
           </div>
 
-          <div className="lg:col-span-3 space-y-6">
-            <div className="space-y-3">
-              <h3 className="font-display text-xl text-tangent-gold">
+          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 sm:gap-6">
+            <div className="space-y-2.5">
+              <h3 className="font-display text-lg sm:text-xl text-tangent-gold">
                 Direct Contact
               </h3>
-              <div className="space-y-2.5 text-sm">
+              <div className="space-y-2 text-sm">
                 <a
                   href={COMPANY.phoneHref}
                   className="link-kinetic gap-2.5 text-white hover:text-tangent-gold transition-colors tabular-nums w-fit"
@@ -170,8 +170,8 @@ export function Footer({ onNavigate }: FooterProps) {
               </div>
             </div>
 
-            <div className="space-y-2 pt-3 border-t border-white/10">
-              <h3 className="flex items-center gap-2 font-display text-xl text-tangent-gold">
+            <div className="space-y-1.5 sm:pt-0 pt-3 sm:border-t-0 border-t border-white/10 lg:pt-3 lg:border-t">
+              <h3 className="flex items-center gap-2 font-display text-lg sm:text-xl text-tangent-gold">
                 <Clock className="w-4 h-4 shrink-0" />
                 <span>Working Hours</span>
               </h3>
@@ -184,7 +184,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#8E8E88]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-[#8E8E88]">
           <p>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p>
           <p>Mumbra, Thane · Maharashtra, India</p>
         </div>

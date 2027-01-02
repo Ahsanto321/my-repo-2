@@ -9,7 +9,7 @@ import { HowItWorksPage } from './pages/HowItWorksPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { initSmoothScroll, initScrollProgressBar, scrollToTop } from './lib/motion';
-import { playClickSound, spawnClickRipple } from './lib/sound';
+import { spawnClickRipple } from './lib/sound';
 import type { ParkingSystem, RouteId } from './data/tangent';
 
 const VALID_ROUTES: RouteId[] = ['home', 'products-services', 'solutions', 'how-it-works', 'about', 'contact'];
@@ -53,15 +53,8 @@ export default function App() {
       const interactive = target.closest('button, a, [role="tab"]');
       if (!interactive) return;
 
-      // Fun ripple burst at exact click coordinates
+      // Subtle ripple burst at exact click coordinates
       spawnClickRipple(e.clientX, e.clientY);
-
-      if (interactive.hasAttribute('data-silent')) return;
-      if (interactive.getAttribute('role') === 'tab') {
-        playClickSound('switch');
-      } else {
-        playClickSound('click');
-      }
     };
     window.addEventListener('click', onGlobalClick, true);
 

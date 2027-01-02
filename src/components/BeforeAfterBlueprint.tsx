@@ -1,6 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { MoveHorizontal } from 'lucide-react';
-import { playClickSound } from '../lib/sound';
 import { CarElevationSvg } from './CarElevationSvg';
 
 const GRIDPARK_SLOTS: {
@@ -47,7 +46,6 @@ export function BeforeAfterBlueprint() {
     draggingRef.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
     updateFromClientX(e.clientX);
-    playClickSound('lock');
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -59,7 +57,6 @@ export function BeforeAfterBlueprint() {
     if (!draggingRef.current) return;
     draggingRef.current = false;
     e.currentTarget.releasePointerCapture(e.pointerId);
-    playClickSound('unlock');
   };
 
   return (
@@ -94,16 +91,16 @@ export function BeforeAfterBlueprint() {
           if (e.key === 'ArrowLeft') setSplit((v) => Math.max(8, v - 5));
           if (e.key === 'ArrowRight') setSplit((v) => Math.min(92, v + 5));
         }}
-        className="depth-frame relative min-h-[360px] w-full cursor-ew-resize select-none overflow-hidden border border-[#2C3F5E] bg-[#0D1624] touch-none sm:min-h-[430px]"
+        className="depth-frame relative w-full cursor-ew-resize select-none overflow-hidden border border-[#2C3F5E] bg-[#0D1624] touch-none"
       >
-        {/* RIGHT / UNDERNEATH: Tangent GridPark 8-in-3 */}
-        <div className="absolute inset-0 flex flex-col justify-between bg-[#0D1624] p-5 text-[#F4F1EA] sm:p-10">
-          <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.06em] text-[#FCCC00]">
-            <span>3-Bay Ground Width</span>
-            <span>Tangent GridPark · 8 Cars</span>
+        {/* RIGHT / BASE LAYER (in normal flow so nothing ever clips vertically!) */}
+        <div className="relative flex flex-col justify-between bg-[#0D1624] p-3.5 text-[#F4F1EA] sm:p-8 lg:p-10">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] font-semibold tracking-[0.05em] text-[#FCCC00] sm:text-[11px]">
+            <span>3-Bay Width</span>
+            <span>GridPark · 8 Cars</span>
           </div>
 
-          <div className="mx-auto w-full max-w-[760px] flex-1 flex flex-col justify-center py-4">
+          <div className="mx-auto w-full max-w-[760px] py-3 sm:py-5">
             <div className="grid grid-cols-3 grid-rows-3 border-2 border-[#FCCC00] bg-[#132036]">
               {[0, 1, 2].map((row) =>
                 [0, 1, 2].map((col) => {
@@ -113,8 +110,10 @@ export function BeforeAfterBlueprint() {
                   return (
                     <div
                       key={`${row}-${col}`}
-                      className={`flex items-end justify-center border border-white/15 px-3 pt-4 pb-2 ${
-                        row === 2 ? 'border-b-[3px] border-b-[#FCCC00]' : 'border-b-[3px] border-b-[#777d89]'
+                      className={`flex min-h-[62px] items-end justify-center border border-white/15 px-1.5 pt-2.5 pb-1.5 sm:min-h-[96px] sm:px-3 sm:pt-4 sm:pb-2 ${
+                        row === 2
+                          ? 'border-b-[3px] border-b-[#FCCC00]'
+                          : 'border-b-[3px] border-b-[#777d89]'
                       }`}
                     >
                       {car ? (
@@ -124,7 +123,7 @@ export function BeforeAfterBlueprint() {
                           className="h-auto w-full max-w-[185px]"
                         />
                       ) : (
-                        <div className="flex h-full min-h-[54px] items-center justify-center text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FCCC00]">
+                        <div className="flex h-full min-h-[42px] items-center justify-center text-center text-[9px] font-semibold uppercase tracking-[0.06em] text-[#FCCC00] sm:min-h-[54px] sm:text-[11px]">
                           Open Bay
                         </div>
                       )}
@@ -135,35 +134,35 @@ export function BeforeAfterBlueprint() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t-2 border-[#FCCC00] pt-3">
-            <span className="text-xs text-[#EEEDE8]/60">Same ground footprint</span>
-            <span className="font-display text-xl text-[#FCCC00] sm:text-2xl">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-t-2 border-[#FCCC00] pt-2.5 sm:pt-3">
+            <span className="text-[11px] text-[#EEEDE8]/65 sm:text-xs">Same footprint</span>
+            <span className="font-display text-lg leading-tight text-[#FCCC00] sm:text-2xl">
               GridPark: 8 Cars
             </span>
           </div>
         </div>
 
-        {/* LEFT / CLIPPED OVERLAY: Conventional Ground Parking (Muted Architectural Blue-Slate) */}
+        {/* LEFT / CLIPPED OVERLAY: Conventional Ground Parking */}
         <div
-          className="absolute inset-0 flex flex-col justify-between bg-[#1B2B45] p-5 text-[#F4F1EA] sm:p-10"
+          className="absolute inset-0 flex flex-col justify-between bg-[#1B2B45] p-3.5 text-[#F4F1EA] sm:p-8 lg:p-10"
           style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
         >
-          <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.06em] text-[#A6B4C8]">
-            <span>Conventional Ground · 3 Cars</span>
-            <span>Same 3-Bay Width</span>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] font-semibold tracking-[0.05em] text-[#A6B4C8] sm:text-[11px]">
+            <span>Standard · 3 Cars</span>
+            <span>3-Bay Width</span>
           </div>
 
-          <div className="mx-auto w-full max-w-[760px] flex-1 flex flex-col justify-center py-4">
+          <div className="mx-auto w-full max-w-[760px] py-3 sm:py-5">
             <div className="grid grid-cols-3 grid-rows-3 border-2 border-white/20 bg-[#142238]">
               {/* Two upper empty airspace rows */}
               {[0, 1].map((row) =>
                 [0, 1, 2].map((col) => (
                   <div
                     key={`empty-${row}-${col}`}
-                    className="flex items-center justify-center border border-dashed border-white/12 px-3 pt-4 pb-2 min-h-[78px] sm:min-h-[96px]"
+                    className="flex min-h-[62px] items-center justify-center border border-dashed border-white/12 px-1.5 pt-2.5 pb-1.5 sm:min-h-[96px] sm:px-3 sm:pt-4 sm:pb-2"
                   >
                     {row === 0 && col === 1 && (
-                      <span className="text-center text-xs font-medium text-[#787F8A]">
+                      <span className="text-center text-[10px] font-medium text-[#8C95A2] sm:text-xs">
                         Unused air
                       </span>
                     )}
@@ -174,7 +173,7 @@ export function BeforeAfterBlueprint() {
               {GROUND_SLOTS.map((car) => (
                 <div
                   key={`g-${car.col}`}
-                  className="flex items-end justify-center border border-white/12 border-b-[3px] border-b-[#9AA2AE] bg-[#262B35] px-3 pt-4 pb-2"
+                  className="flex min-h-[62px] items-end justify-center border border-white/12 border-b-[3px] border-b-[#9AA2AE] bg-[#262B35] px-1.5 pt-2.5 pb-1.5 sm:min-h-[96px] sm:px-3 sm:pt-4 sm:pb-2"
                 >
                   <CarElevationSvg
                     bodyColor={car.color}
@@ -187,11 +186,11 @@ export function BeforeAfterBlueprint() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t-2 border-white/30 pt-3">
-            <span className="font-display text-xl text-[#F2EFE9] sm:text-2xl">
-              Standard Ground: 3 Cars
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-t-2 border-white/30 pt-2.5 sm:pt-3">
+            <span className="font-display text-lg leading-tight text-[#F2EFE9] sm:text-2xl">
+              Standard: 3 Cars
             </span>
-            <span className="text-xs text-[#A9AFB8]">Single-level bays</span>
+            <span className="text-[11px] text-[#A9AFB8] sm:text-xs">Single-level bays</span>
           </div>
         </div>
 
@@ -200,7 +199,7 @@ export function BeforeAfterBlueprint() {
           style={{ left: `${split}%` }}
           className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-[#FCCC00]"
         >
-          <div className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#181818] bg-[#FCCC00] text-[#181818]">
+          <div className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#181818] bg-[#FCCC00] text-[#181818] shadow-md sm:h-11 sm:w-11">
             <MoveHorizontal className="h-4 w-4" />
           </div>
         </div>

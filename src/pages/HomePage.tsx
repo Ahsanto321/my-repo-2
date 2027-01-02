@@ -11,7 +11,6 @@ import {
   type RouteId,
 } from '../data/tangent';
 import { scrollToElement, usePageAnimations } from '../lib/motion';
-import { playClickSound } from '../lib/sound';
 import { BeforeAfterBlueprint } from '../components/BeforeAfterBlueprint';
 import { ElevatorScrollRail } from '../components/ElevatorScrollRail';
 import { ReviewDeck } from '../components/ReviewDeck';
@@ -240,54 +239,57 @@ export function HomePage({
                   onClick={() => {
                     if (activeShutterId !== sys.id) {
                       setActiveShutterId(sys.id);
-                      playClickSound('switch');
                     }
                   }}
-                  className={`depth-bay-shadow group relative flex min-h-[300px] cursor-pointer flex-col justify-between overflow-hidden border bg-[#101318] text-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:min-h-0 ${
+                  className={`depth-bay-shadow group relative flex cursor-pointer flex-col justify-between overflow-hidden border bg-[#101318] text-white transition-[flex-grow,min-height,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:min-h-0 ${
                     isOpen
-                      ? 'border-[#FCCC00]/35 lg:flex-[3.2]'
-                      : 'border-white/10 lg:flex-[1]'
+                      ? 'min-h-[340px] border-[#FCCC00]/45 lg:flex-[3.2]'
+                      : 'min-h-[124px] border-white/10 lg:flex-[1]'
                   }`}
                 >
                   <img
                     src={sys.image}
                     alt={sys.imageAlt}
                     referrerPolicy="no-referrer"
-                    className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ${
+                    className={`absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isOpen
-                        ? 'scale-100 opacity-72'
-                        : 'scale-110 opacity-38 group-hover:opacity-55'
+                        ? 'scale-100 opacity-75'
+                        : 'scale-108 opacity-38 group-hover:scale-104 group-hover:opacity-55'
                     }`}
                   />
                   <div
                     aria-hidden="true"
-                    className={`absolute inset-0 transition-opacity duration-500 ${
+                    className={`absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isOpen
-                        ? 'bg-gradient-to-t from-[#141414]/95 via-[#141414]/45 to-[#141414]/25'
-                        : 'bg-[#141414]/60'
+                        ? 'bg-gradient-to-t from-[#0B121E]/96 via-[#0B121E]/52 to-[#0B121E]/25 opacity-100'
+                        : 'bg-[#0B121E]/72 opacity-100'
                     }`}
                   />
 
                   {/* Top index line */}
-                  <div className="relative z-10 flex items-center justify-between p-6 sm:p-8">
+                  <div className="relative z-10 flex items-center justify-between p-5 sm:p-8">
                     <span
-                      className={`font-display text-3xl tabular-nums transition-colors ${
+                      className={`font-display text-3xl tabular-nums transition-colors duration-500 ${
                         isOpen ? 'text-[#FCCC00]' : 'text-white/65'
                       }`}
                     >
                       {sys.index}
                     </span>
-                    {isOpen && (
-                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#FCCC00]">
-                        {sys.capacityLabel}
-                      </span>
-                    )}
+                    <span
+                      className={`text-xs font-semibold uppercase tracking-[0.12em] text-[#FCCC00] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isOpen
+                          ? 'translate-y-0 opacity-100'
+                          : 'pointer-events-none -translate-y-1 opacity-0'
+                      }`}
+                    >
+                      {sys.capacityLabel}
+                    </span>
                   </div>
 
-                  {/* Bottom content */}
-                  <div className="relative z-10 p-6 sm:p-8">
+                  {/* Bottom content with smooth expand/collapse */}
+                  <div className="relative z-10 p-5 pt-0 sm:p-8 sm:pt-0">
                     <h3
-                      className={`font-display leading-none text-white transition-all duration-300 ${
+                      className={`font-display leading-none text-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isOpen
                           ? 'text-4xl sm:text-5xl'
                           : 'text-2xl lg:text-3xl'
@@ -296,50 +298,70 @@ export function HomePage({
                       {sys.name}
                     </h3>
 
-                    {isOpen ? (
-                      <div className="mt-4 max-w-xl space-y-5">
-                        <p className="text-sm leading-relaxed text-[#F7F6F2]/85 sm:text-base">
-                          {sys.description}
-                        </p>
-                        <div className="flex flex-wrap items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleInspectInStage(sys.id);
-                            }}
-                            className="btn-kinetic btn-kinetic-accent min-h-[44px] gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-[0.06em]"
-                          >
-                            <Play className="h-3.5 w-3.5" />
-                            <span>Inspect in 3D</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onOpenWalkthrough(sys.id);
-                            }}
-                            className="btn-kinetic btn-kinetic-outline-light min-h-[44px] rounded-full px-5 py-2.5 text-xs font-semibold"
-                          >
-                            Fullscreen 3D
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onRequestQuote(sys.name);
-                            }}
-                            className="link-kinetic min-h-[40px] px-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#FCCC00]"
-                          >
-                            Request Quote
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="mt-2 text-xs font-medium text-[#EEEDE8]/70">
+                    {/* Collapsed subtitle fades cleanly out */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isOpen ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+                      }`}
+                    >
+                      <p className="overflow-hidden pt-2 text-xs font-medium text-[#EEEDE8]/72">
                         {sys.capacityLabel}
                       </p>
-                    )}
+                    </div>
+
+                    {/* Expanded details & CTAs glide smoothly open */}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isOpen
+                          ? 'grid-rows-[1fr] opacity-100'
+                          : 'pointer-events-none grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div
+                          className={`mt-4 max-w-xl space-y-5 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isOpen ? 'translate-y-0' : 'translate-y-4'
+                          }`}
+                        >
+                          <p className="text-sm leading-relaxed text-[#F7F6F2]/88 sm:text-base">
+                            {sys.description}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-3 pb-1">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleInspectInStage(sys.id);
+                              }}
+                              className="btn-kinetic btn-kinetic-accent min-h-[44px] gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-[0.06em]"
+                            >
+                              <Play className="h-3.5 w-3.5" />
+                              <span>Inspect in 3D</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenWalkthrough(sys.id);
+                              }}
+                              className="btn-kinetic btn-kinetic-outline-light min-h-[44px] rounded-full px-5 py-2.5 text-xs font-semibold"
+                            >
+                              Fullscreen 3D
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onRequestQuote(sys.name);
+                              }}
+                              className="link-kinetic min-h-[40px] px-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#FCCC00]"
+                            >
+                              Request Quote
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </article>
               );
